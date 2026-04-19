@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class Attendance Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <p class="eyebrow">Simple Attendance System</p>
+      <h1>Class Attendance Tracker</h1>
+      <p class="subtitle">
+        Manage your class roster, mark attendance, undo mistakes, and review a small
+        attendance history built with core data structures.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2>Add Student</h2>
+      <form id="student-form" class="student-form">
+        <input id="student-name" type="text" placeholder="Enter student name" maxlength="40" required>
+        <button type="submit">Add Student</button>
+      </form>
+      <p class="hint">A few starter students are already added so you can test quickly.</p>
+    </section>
+
+    <section class="panel dashboard">
+      <div class="stats">
+        <article class="stat-card">
+          <span>Total Students</span>
+          <strong id="total-count">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Present</span>
+          <strong id="present-count">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Absent</span>
+          <strong id="absent-count">0</strong>
+        </article>
+      </div>
+
+      <div class="toolbar">
+        <button id="mark-all-present" class="secondary-btn" type="button">Mark All Present</button>
+        <button id="clear-attendance" class="secondary-btn" type="button">Reset Attendance</button>
+        <button id="undo-btn" class="secondary-btn" type="button">Undo Last Action</button>
+      </div>
+    </section>
+
+    <section class="panel two-column">
+      <div>
+        <div class="section-head">
+          <h2>Student List</h2>
+          <span id="sorted-label">Sorted A-Z</span>
+        </div>
+        <div id="student-list" class="student-list"></div>
+      </div>
+
+      <div class="side-panels">
+        <div class="mini-panel">
+          <h3>Pending Queue</h3>
+          <p class="small-copy">New attendance actions enter a queue before they are processed.</p>
+          <ul id="queue-list" class="simple-list"></ul>
+        </div>
+
+        <div class="mini-panel">
+          <h3>Action History</h3>
+          <p class="small-copy">Recent changes are kept in a linked list and shown newest first.</p>
+          <ul id="history-list" class="simple-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
